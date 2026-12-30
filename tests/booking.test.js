@@ -6,143 +6,166 @@ const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 
-const script = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const script = fs.readFileSync(path.join(root, 'script.js'), 'utf8');
+const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'deploy-pages.yml'), 'utf8');
 
-function createPage(endpoint, fetchRequest, submittedValues = {}) {
+function createElement(tagName = 'DIV') {
+  const listeners = {};
+  const attributes = {};
+  const classes = new Set();
+  return {
+    tagName,
+    listeners,
+    attributes,
+    textContent: '',
+    focused: false,
+    addEventListener(name, callback) { listeners[name] = callback; },
+    getAttribute(name) { return attributes[name] || null; },
+    setAttribute(name, value) { attributes[name] = value; },
+    focus() { this.focused = true; },
+    classList: {
+      toggle(name, force) {
+        if (force) classes.add(name);
+        else classes.delete(name);
+      },
+      remove(name) { classes.delete(name); },
+      contains(name) { return classes.has(name); }
+    },
+    closest(selector) { return selector === 'a' && tagName === 'A' ? this : null; }
+  };
+}
+
+function createPage(clipboard = { writeText: async () => {} }) {
   const elements = new Map();
-  const element = (selector) => {
-    if (!elements.has(selector)) {
-      elements.set(selector, {
-        textContent: '',
-        attributes: {},
-        listeners: {},
-        classList: { toggle() {}, remove() {} },
-        addEventListener(event, callback) { this.listeners[event] = callback; },
-        getAttribute(name) { return this.attributes[name] || null; },
-        setAttribute(name, value) { this.attributes[name] = value; }
-      });
-    }
+  const getElement = (selector) => {
+    if (!elements.has(selector)) elements.set(selector, createElement());
     return elements.get(selector);
   };
 
-  const submitButton = { disabled: false };
-  const appointmentDate = { min: '' };
-  const serviceChoice = { value: '' };
-  const serviceLinks = ['Box Braids', 'Knotless Braids'].map((service) => ({
-    dataset: { bookingService: service },
-    listeners: {},
-    addEventListener(event, callback) { this.listeners[event] = callback; }
-  }));
-  const form = element('#booking-form');
-  form.querySelector = (selector) => {
-    if (selector === 'button[type="submit"]') return submitButton;
-    if (selector === '#appointment-date') return appointmentDate;
-    if (selector === '#service-choice') return serviceChoice;
-    throw new Error(`Unexpected selector: ${selector}`);
+  const menuToggle = getElement('.menu-toggle');
+  menuToggle.attributes['aria-expanded'] = 'false';
+  const siteNav = getElement('#site-nav');
+  const closeButton = getElement('.contact-dialog-close');
+  const contactDialog = getElement('#contact-dialog');
+  contactDialog.querySelector = (selector) => {
+    assert.equal(selector, '.contact-dialog-close');
+    return closeButton;
   };
-  form.reset = () => {};
+  contactDialog.showModal = () => { contactDialog.isOpen = true; };
+  contactDialog.close = () => {
+    contactDialog.isOpen = false;
+    contactDialog.listeners.close();
+  };
+
+  const phoneLink = createElement('A');
+  const contactButton = createElement('BUTTON');
+  const contactTriggers = [phoneLink, contactButton];
   const document = {
-    querySelector: element,
-    querySelectorAll: (selector) => selector === '.service-card a[data-booking-service]' ? serviceLinks : []
+    querySelector: getElement,
+    querySelectorAll: (selector) => selector === '[data-open-contact]' ? contactTriggers : []
   };
-  class FormDataMock {
-    get(name) { return submittedValues[name] || ''; }
-  }
-  const window = { ASSETA_BOOKING_ENDPOINT: endpoint };
-  vm.runInNewContext(script, {
-    window,
-    document,
-    FormData: FormDataMock,
-    fetch: fetchRequest,
-    Date,
-    Intl,
-    console: { error() {} }
-  });
-
-  return { form, formMessage: element('#form-message'), submitButton, serviceChoice, serviceLinks };
+  const navigator = clipboard ? { clipboard } : {};
+  vm.runInNewContext(script, { document, navigator, Date, console: { error() {} } });
+  return { elements, menuToggle, siteNav, contactDialog, closeButton, phoneLink, contactButton };
 }
 
-function submitEvent() {
-  return { preventDefault() {} };
-}
-
-const testRequest = {
-  name: 'Test Customer',
-  phone: '718-555-0100',
-  email: 'customer@example.com',
-  service: 'Box Braids',
-  appointmentDate: '2027-01-15',
-  appointmentTime: '10:30',
-  serviceAddress: 'Example-only test address',
-  desiredHairstyle: 'Medium box braids',
-  braidSize: 'Medium',
-  braidLength: 'Shoulder length',
-  hasReferencePicture: 'No',
-  customerQuestions: 'How long is the appointment?',
-  notes: 'Test request only',
-  website: ''
-};
-
-test('unconfigured form does not send data or display a success confirmation', async () => {
-  let fetchCalls = 0;
-  const page = createPage('', async () => {
-    fetchCalls += 1;
-    return { ok: true, status: 200, json: async () => ({ ok: true }) };
-  }, testRequest);
-
-  await page.form.listeners.submit(submitEvent());
-
-  assert.equal(fetchCalls, 0);
-  assert.match(page.formMessage.textContent, /not connected yet/i);
-  assert.doesNotMatch(page.formMessage.textContent, /Thank you for choosing/);
+test('published appointment path explains the unavailable backend without collecting private details', () => {
+  assert.match(html, /Online appointment requests are not available on this site yet/i);
+  assert.match(html, /There is no booking form here, so personal details and service addresses are not collected or sent/i);
+  assert.doesNotMatch(html, /<form\b|name="serviceAddress"|id="service-address"/i);
+  assert.doesNotMatch(script, /\bfetch\s*\(|ASSETA_BOOKING_ENDPOINT/);
 });
 
-test('successful delivery sends private fields and confirms only after the endpoint accepts', async () => {
-  let resolveResponse;
-  let sentPayload;
-  const page = createPage('https://example.test/functions/v1/home-service-requests', async (_url, options) => {
-    sentPayload = JSON.parse(options.body);
-    return await new Promise((resolve) => { resolveResponse = resolve; });
-  }, testRequest);
-
-  const pendingSubmission = page.form.listeners.submit(submitEvent());
-  assert.equal(page.submitButton.disabled, true);
-  await page.form.listeners.submit(submitEvent());
-  assert.equal(sentPayload.name, 'Test Customer');
-  assert.equal(sentPayload.serviceAddress, testRequest.serviceAddress);
-  assert.equal(sentPayload.desiredHairstyle, testRequest.desiredHairstyle);
-  assert.equal(sentPayload.braidSize, testRequest.braidSize);
-  assert.equal(sentPayload.braidLength, testRequest.braidLength);
-  assert.equal(sentPayload.hasReferencePicture, testRequest.hasReferencePicture);
-  assert.equal(sentPayload.customerQuestions, testRequest.customerQuestions);
-  assert.equal(page.formMessage.textContent, 'Sending your request...');
-  assert.doesNotMatch(page.formMessage.textContent, /Thank you for choosing/);
-
-  resolveResponse({ ok: true, status: 200, json: async () => ({ ok: true }) });
-  await pendingSubmission;
-  assert.match(page.formMessage.textContent, /^Thank you for choosing Asseta Home Services!/);
-  assert.equal(page.submitButton.disabled, false);
+test('contact choices require an explicit action and offer the correct call and suggested text links', () => {
+  assert.match(html, /HOW WOULD YOU LIKE TO CONTACT ASSETA\?/);
+  assert.match(html, /href="tel:\+17189020680">CALL NOW/);
+  const smsHref = html.match(/href="(sms:\+17189020680\?body=[^"]+)">SEND A TEXT/);
+  assert.ok(smsHref, 'text button has an SMS link');
+  const smsMessage = decodeURIComponent(smsHref[1].split('body=')[1]);
+  assert.equal(smsMessage, "Hello Asseta! I'm interested in your home braiding services. I would like to ask about hairstyles, pricing, and appointment availability.");
+  assert.match(script, /contactDialog\.showModal\(\)/);
 });
 
-test('priced service card links select the requested service in the booking form', () => {
-  const page = createPage('', async () => ({ ok: false, status: 503 }), testRequest);
-
-  page.serviceLinks[0].listeners.click();
-  assert.equal(page.serviceChoice.value, 'Box Braids');
-  page.serviceLinks[1].listeners.click();
-  assert.equal(page.serviceChoice.value, 'Knotless Braids');
+test('email buttons open an editable inquiry composer without a private address in its URL', () => {
+  const mailto = html.match(/href="(mailto:asseta197800@gmail\.com\?subject=[^"]+)"[^>]*>Email Asseta/);
+  assert.ok(mailto, 'email button has a prefilled mailto link');
+  const address = mailto[1].split('?')[0];
+  const query = new URLSearchParams(mailto[1].split('?')[1].replaceAll('&amp;', '&'));
+  assert.equal(address, 'mailto:asseta197800@gmail.com');
+  assert.equal(query.get('subject'), 'Asseta Home Services - Appointment Inquiry');
+  assert.match(query.get('body'), /Preferred hairstyle:/);
+  assert.match(query.get('body'), /Preferred appointment date:/);
+  assert.match(query.get('body'), /Questions about pricing:/);
+  assert.doesNotMatch(query.get('body'), /service address/i);
+  assert.match(html, /id="copy-email"/);
 });
 
-test('failed delivery leaves the request unconfirmed and available for retry', async () => {
-  const page = createPage('https://example.test/functions/v1/home-service-requests', async () => ({
-    ok: false,
-    status: 502,
-    json: async () => ({ ok: false })
-  }), testRequest);
+test('opening a phone contact choice opens the dialog instead of immediately calling', () => {
+  const page = createPage();
+  let wasPrevented = false;
+  page.phoneLink.listeners.click({ preventDefault() { wasPrevented = true; } });
+  assert.equal(wasPrevented, true);
+  assert.equal(page.contactDialog.isOpen, true);
+  assert.equal(page.closeButton.focused, true);
+});
 
-  await page.form.listeners.submit(submitEvent());
+test('closing contact choices returns focus to the opener', () => {
+  const page = createPage();
+  page.contactButton.listeners.click({ preventDefault() {} });
+  page.closeButton.listeners.click();
+  assert.equal(page.contactDialog.isOpen, false);
+  assert.equal(page.contactButton.focused, true);
+});
 
-  assert.match(page.formMessage.textContent, /couldn't send your request/i);
-  assert.match(page.formMessage.textContent, /not confirmed/i);
-  assert.equal(page.submitButton.disabled, false);
+test('Escape closes contact choices and restores focus', () => {
+  const page = createPage();
+  page.phoneLink.listeners.click({ preventDefault() {} });
+  let wasPrevented = false;
+  page.contactDialog.listeners.keydown({ key: 'Escape', preventDefault() { wasPrevented = true; } });
+  assert.equal(wasPrevented, true);
+  assert.equal(page.contactDialog.isOpen, false);
+  assert.equal(page.phoneLink.focused, true);
+});
+
+test('mobile navigation toggles accessibly and closes after selecting a link', () => {
+  const page = createPage();
+  page.menuToggle.listeners.click();
+  assert.equal(page.menuToggle.getAttribute('aria-expanded'), 'true');
+  assert.equal(page.menuToggle.getAttribute('aria-label'), 'Close main navigation');
+  assert.equal(page.siteNav.classList.contains('is-open'), true);
+
+  page.siteNav.listeners.click({ target: { closest: (selector) => selector === 'a' ? {} : null } });
+  assert.equal(page.menuToggle.getAttribute('aria-expanded'), 'false');
+  assert.equal(page.siteNav.classList.contains('is-open'), false);
+});
+
+test('email address copy control reports success or a usable manual fallback', async () => {
+  const copied = [];
+  const page = createPage({ writeText: async (value) => { copied.push(value); } });
+  await page.elements.get('#copy-email').listeners.click();
+  assert.deepEqual(copied, ['asseta197800@gmail.com']);
+  assert.equal(page.elements.get('#email-copy-status').textContent, 'Email address copied.');
+
+  const unavailablePage = createPage(null);
+  await unavailablePage.elements.get('#copy-email').listeners.click();
+  assert.match(unavailablePage.elements.get('#email-copy-status').textContent, /select the email address above/i);
+});
+
+test('services, prices, payment methods, and brand identity match the approved business details', () => {
+  for (const service of ['Box Braids', 'Knotless Braids', 'Stitch Braids', 'Cornrows']) assert.match(html, new RegExp(service));
+  assert.equal((html.match(/\$150 and up/g) || []).length, 2);
+  assert.match(html, /Contact for Price/);
+  assert.match(html, /Prices Vary/);
+  assert.match(html, /Cash<\/span><span>Apple Pay<\/span><span>Zelle<\/span>/);
+  assert.match(html, /Instagram: Asseta Kabore/);
+  assert.doesNotMatch(html, /Aisha Hair Salon|Asseta Hair Salon|Square|\bLocs\b|\bWigs\b|Natural Hair/i);
+  assert.doesNotMatch(html, /SCAN TO BOOK|Asseta-Home-Services-QR/);
+});
+
+test('Pages deploys the illustration assets without publishing print files or the business-card QR', () => {
+  assert.match(workflow, /mkdir -p _site\/assets/);
+  assert.match(workflow, /cp assets\/asseta-hero-illustration\.png assets\/floral-sprig\.svg _site\/assets\//);
+  assert.doesNotMatch(workflow, /cp -R assets|print\/|Asseta-Home-Services-QR/);
 });
