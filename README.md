@@ -23,7 +23,7 @@ Do not link this project to the Supabase project used by the separate studio por
 5. Set `window.ASSETA_BOOKING_ENDPOINT` in `script.js` to `https://<project-ref>.supabase.co/functions/v1/home-service-requests`. The URL is public configuration, not a secret.
 6. Submit a clearly identified test request and verify it arrives at `asseta197800@gmail.com` before announcing online booking as available.
 
-No dedicated Asseta Supabase project was found in the connected project list, and no Resend sender, API key, endpoint, or public website origin is configured in this workspace. A real end-to-end delivery test cannot be performed yet. The page deliberately does not show the success message while this configuration is missing.
+The public site is available at <https://ab00999.github.io/asseta-home-services/>. No dedicated Asseta Supabase project was found in the connected project list, and no Resend sender, API key, or booking endpoint is configured in this workspace. A real end-to-end delivery test cannot be performed yet. The page deliberately does not show the success message while this configuration is missing.
 
 ## Local checks
 

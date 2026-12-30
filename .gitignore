@@ -3,5 +3,6 @@
 !.env.example
 node_modules/
 supabase/.temp/
+print/
 .DS_Store
 Thumbs.db
