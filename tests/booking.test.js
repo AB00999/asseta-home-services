@@ -73,7 +73,7 @@ const testRequest = {
   service: 'Box Braids',
   appointmentDate: '2027-01-15',
   appointmentTime: '10:30',
-  serviceAddress: '123 Test Street, Queens, NY 11432',
+  serviceAddress: 'Example-only test address',
   desiredHairstyle: 'Medium box braids',
   braidSize: 'Medium',
   braidLength: 'Shoulder length',
