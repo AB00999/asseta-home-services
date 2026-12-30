@@ -1,0 +1,4 @@
+project_id = "asseta-home-services"
+
+[functions.home-service-requests]
+verify_jwt = false
