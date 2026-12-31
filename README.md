@@ -4,7 +4,7 @@ This folder is the standalone public website for Asseta Home Services. Customers
 
 ## Appointment requests and privacy
 
-The Home Appointments section embeds the published [Tally appointment request form](https://tally.so/r/rDVpN2), with a direct link as a fallback. Tally hosts the form and handles submissions and notification settings; the website does not send requests through the Supabase code in this repository. Customers can also use the Call or Text choice, or open an editable email inquiry. Asseta personally confirms appointment availability and final pricing. Customers should share a private service address directly with Asseta only when she asks for it.
+The Home Appointments section embeds the published [Tally appointment request form](https://tally.so/r/rDVpN2), with a direct link as a fallback. Tally's widget adjusts the form height to its contents; if the widget cannot load, the form retains a fixed-height scrolling fallback. Tally hosts the form and handles submissions and notification settings; the website does not send requests through the Supabase code in this repository. Customers can also use the Call or Text choice, or open an editable email inquiry. Asseta personally confirms appointment availability and final pricing. Customers should share a private service address directly with Asseta only when she asks for it.
 
 The independent backend source under `supabase/` is retained for possible future use and is not connected to the website. Do not connect this site to another business's project, database, or credentials. Any future replacement for Tally needs private request storage, access controls, duplicate prevention, secure delivery handling, and end-to-end testing before activation.
 
