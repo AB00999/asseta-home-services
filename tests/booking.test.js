@@ -72,16 +72,20 @@ function createPage(clipboard = { writeText: async () => {} }) {
 }
 
 test('appointment section embeds the published Tally form with a direct fallback', () => {
-  const booking = html.match(/<section class="section-inner booking-form"[\s\S]*?<\/section>/);
+  const booking = html.match(/<section class="booking section-wrap"[\s\S]*?<\/section>/);
   assert.ok(booking);
   assert.match(booking[0], /<iframe[^>]+src="https:\/\/tally\.so\/embed\/rDVpN2\?hideTitle=1&amp;dynamicHeight=1"[^>]+title="Asseta Home Services appointment request form"[^>]+height="1100"/);
   assert.match(html, /<script src="https:\/\/tally\.so\/widgets\/embed\.js" defer onload="Tally\.loadEmbeds\(\)"><\/script>/);
   assert.match(booking[0], /href="https:\/\/tally\.so\/r\/rDVpN2"[^>]*>Open the appointment request form/);
   for (const price of ['Box Braids: \\$150', 'Knotless Braids: \\$150', 'Stitch Braids: Contact for Price', 'Cornrows: Prices Vary']) {
-    assert.match(booking[0], new RegExp(price));
+    assert.equal((booking[0].match(new RegExp(price, 'g')) || []).length, 1);
   }
-  assert.match(booking[0], /customer information is collected only to respond to appointment requests/i);
+  assert.equal((booking[0].match(/class="booking-card"/g) || []).length, 1);
+  assert.equal((booking[0].match(/no account needed/gi) || []).length, 1);
+  assert.match(booking[0], /Your information is used only to respond to your appointment request/i);
   assert.match(booking[0], /Asseta will request your service address privately/i);
+  assert.match(booking[0], /href="tel:\+17189020680" data-open-contact>718-902-0680/);
+  assert.match(booking[0], /href="mailto:asseta197800@gmail\.com\?subject=[^"]+"[^>]*>asseta197800@gmail\.com/);
   assert.doesNotMatch(html, /online appointment requests are not available|form preview below is disabled/i);
 });
 
