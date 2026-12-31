@@ -71,18 +71,17 @@ function createPage(clipboard = { writeText: async () => {} }) {
   return { elements, menuToggle, siteNav, contactDialog, closeButton, phoneLink, contactButton };
 }
 
-test('appointment preview is disabled and cannot submit or collect private details', () => {
-  assert.match(html, /Online appointment requests are not available on this site yet/i);
-  assert.match(html, /form preview below is disabled and does not collect or send information/i);
-  assert.doesNotMatch(html, /<form\b|name="serviceAddress"|id="service-address"/i);
-  const preview = html.match(/<section class="section-inner booking-form-preview"[\s\S]*?<\/section>/);
-  assert.ok(preview);
-  assert.equal((preview[0].match(/<fieldset disabled>/g) || []).length, 2);
-  for (const name of ['name', 'phone', 'email', 'service', 'appointmentDate', 'appointmentTime', 'desiredHairstyle', 'braidSize', 'braidLength', 'hasReferencePicture', 'customerQuestions', 'notes']) {
-    assert.match(preview[0], new RegExp(`name="${name}"`));
+test('appointment section embeds the published Tally form with a direct fallback', () => {
+  const booking = html.match(/<section class="section-inner booking-form"[\s\S]*?<\/section>/);
+  assert.ok(booking);
+  assert.match(booking[0], /<iframe[^>]+src="https:\/\/tally\.so\/embed\/rDVpN2"[^>]+title="Asseta Home Services appointment request form"/);
+  assert.match(booking[0], /href="https:\/\/tally\.so\/r\/rDVpN2"[^>]*>Open the appointment request form/);
+  for (const price of ['Box Braids: \\$150', 'Knotless Braids: \\$150', 'Stitch Braids: Contact for Price', 'Cornrows: Prices Vary']) {
+    assert.match(booking[0], new RegExp(price));
   }
-  assert.match(preview[0], /type="button" disabled>Online requests unavailable/);
-  assert.doesNotMatch(script, /\bfetch\s*\(|ASSETA_BOOKING_ENDPOINT/);
+  assert.match(booking[0], /customer information is collected only to respond to appointment requests/i);
+  assert.match(booking[0], /Asseta will request your service address privately/i);
+  assert.doesNotMatch(html, /online appointment requests are not available|form preview below is disabled/i);
 });
 
 test('contact choices require an explicit action and offer the correct call and suggested text links', () => {
