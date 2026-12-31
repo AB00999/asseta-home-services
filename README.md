@@ -14,6 +14,8 @@ Before restoring an online request form, configure a completely separate Asseta 
 
 The website lists Cash, Apple Pay, and Zelle as accepted payment methods. No payment links, handles, or account details are published.
 
+Box Braids and Knotless Braids are listed at $150. Final prices depend on the requested hairstyle, braid size, length, and design; Asseta confirms the final price directly.
+
 Before enabling online submission:
 
 1. Create a dedicated Supabase project for Asseta Home Services and link this folder only to that project.

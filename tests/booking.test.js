@@ -177,7 +177,10 @@ test('homepage uses the Black Queen illustration without the previous caption or
 
 test('services, prices, payment methods, and brand identity match the approved business details', () => {
   for (const service of ['Box Braids', 'Knotless Braids', 'Stitch Braids', 'Cornrows']) assert.match(html, new RegExp(service));
-  assert.equal((html.match(/\$150 and up/g) || []).length, 2);
+  assert.equal((html.match(/class="service-price">\$150<\/p>/g) || []).length, 2);
+  assert.doesNotMatch(html, /\band\s+up\b/i);
+  assert.match(html, /Final prices depend on the requested hairstyle, braid size, length, and design/i);
+  assert.match(html, /Asseta confirms the final price directly/i);
   assert.match(html, /Contact for Price/);
   assert.match(html, /Prices Vary/);
   assert.match(html, /Cash<\/span><span>Apple Pay<\/span><span>Zelle<\/span>/);
