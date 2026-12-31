@@ -153,6 +153,28 @@ test('email address copy control reports success or a usable manual fallback', a
   assert.match(unavailablePage.elements.get('#email-copy-status').textContent, /select the email address above/i);
 });
 
+test('phone copy control copies the business number or explains the manual fallback', async () => {
+  const copied = [];
+  const page = createPage({ writeText: async (value) => { copied.push(value); } });
+  await page.elements.get('#copy-phone').listeners.click();
+  assert.deepEqual(copied, ['718-902-0680']);
+  assert.equal(page.elements.get('#phone-copy-status').textContent, 'Phone number copied.');
+
+  const unavailablePage = createPage(null);
+  await unavailablePage.elements.get('#copy-phone').listeners.click();
+  assert.match(unavailablePage.elements.get('#phone-copy-status').textContent, /select the phone number above/i);
+
+  const rejectedPage = createPage({ writeText: async () => { throw new Error('Clipboard permission denied'); } });
+  await rejectedPage.elements.get('#copy-phone').listeners.click();
+  assert.match(rejectedPage.elements.get('#phone-copy-status').textContent, /select the phone number above/i);
+});
+
+test('homepage uses the Black Queen illustration without the previous caption or artwork', () => {
+  assert.match(html, /src="assets\/asseta-black-queen\.png"/);
+  assert.match(html, /alt="Illustration of an adult Black woman facing right with long black box braids/);
+  assert.doesNotMatch(html, /asseta-hero-illustration\.png|A little beauty inspiration/i);
+});
+
 test('services, prices, payment methods, and brand identity match the approved business details', () => {
   for (const service of ['Box Braids', 'Knotless Braids', 'Stitch Braids', 'Cornrows']) assert.match(html, new RegExp(service));
   assert.equal((html.match(/\$150 and up/g) || []).length, 2);
@@ -166,6 +188,6 @@ test('services, prices, payment methods, and brand identity match the approved b
 
 test('Pages deploys the illustration assets without publishing print files or the business-card QR', () => {
   assert.match(workflow, /mkdir -p _site\/assets/);
-  assert.match(workflow, /cp assets\/asseta-hero-illustration\.png assets\/floral-sprig\.svg _site\/assets\//);
+  assert.match(workflow, /cp assets\/asseta-black-queen\.png assets\/floral-sprig\.svg assets\/floral-accent\.svg _site\/assets\//);
   assert.doesNotMatch(workflow, /cp -R assets|print\/|Asseta-Home-Services-QR/);
 });

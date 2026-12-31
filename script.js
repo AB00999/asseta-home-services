@@ -4,7 +4,10 @@ const contactDialog = document.querySelector("#contact-dialog");
 const closeContactButton = contactDialog.querySelector(".contact-dialog-close");
 const copyEmailButton = document.querySelector("#copy-email");
 const copyEmailStatus = document.querySelector("#email-copy-status");
+const copyPhoneButton = document.querySelector("#copy-phone");
+const copyPhoneStatus = document.querySelector("#phone-copy-status");
 const EMAIL_ADDRESS = "asseta197800@gmail.com";
+const PHONE_NUMBER = "718-902-0680";
 let lastContactTrigger = null;
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
@@ -51,17 +54,20 @@ contactDialog.addEventListener("close", () => {
   if (lastContactTrigger) lastContactTrigger.focus();
 });
 
-copyEmailButton.addEventListener("click", async () => {
+async function copyContactDetail(value, status, description) {
   if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
-    copyEmailStatus.textContent = "Copy isn't available here. Select the email address above to copy it.";
+    status.textContent = `Copy isn't available here. Select the ${description} above to copy it.`;
     return;
   }
 
   try {
-    await navigator.clipboard.writeText(EMAIL_ADDRESS);
-    copyEmailStatus.textContent = "Email address copied.";
+    await navigator.clipboard.writeText(value);
+    status.textContent = `${description[0].toUpperCase()}${description.slice(1)} copied.`;
   } catch (error) {
-    console.error("Email address could not be copied.", error);
-    copyEmailStatus.textContent = "Copy wasn't available. Select the email address above to copy it.";
+    console.error(`The ${description} could not be copied.`, error);
+    status.textContent = `Copy wasn't available. Select the ${description} above to copy it.`;
   }
-});
+}
+
+copyEmailButton.addEventListener("click", () => copyContactDetail(EMAIL_ADDRESS, copyEmailStatus, "email address"));
+copyPhoneButton.addEventListener("click", () => copyContactDetail(PHONE_NUMBER, copyPhoneStatus, "phone number"));

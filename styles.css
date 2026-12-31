@@ -75,6 +75,9 @@ h1 em, h2 em { color: var(--burgundy); font-weight: 500; }
 .wordmark { display: inline-flex; flex-direction: column; flex: 0 0 auto; color: var(--burgundy); line-height: 1.12; }
 .wordmark-name { font-family: var(--serif); font-size: 1.55rem; font-weight: 700; letter-spacing: -.035em; }
 .wordmark-subtitle { margin-top: .2rem; color: var(--muted); font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.header-inner > .wordmark .wordmark-name { font-size: 1.15rem; }
+.header-inner > .wordmark .wordmark-subtitle { font-size: .56rem; letter-spacing: .09em; }
+.header-flower { width: 2rem; height: 2rem; margin-left: -1rem; opacity: .8; pointer-events: none; }
 .site-nav { display: flex; align-items: center; gap: clamp(.75rem, 1.55vw, 1.45rem); font-size: .81rem; font-weight: 600; }
 .site-nav > a:not(.nav-cta) { color: var(--muted); }
 .site-nav > a:not(.nav-cta):hover, .text-link:hover, .back-top:hover { color: var(--burgundy); text-decoration: underline; text-underline-offset: .25em; }
@@ -139,23 +142,11 @@ h1 { margin-bottom: 1.25rem; font-size: clamp(2.75rem, 5.7vw, 5.5rem); line-heig
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 48% 48% 8px 8px;
-  background: #FCF7F2;
+  border-radius: 8px;
+  background: #F7EEDC;
   box-shadow: 0 16px 36px rgba(75, 44, 54, .09);
 }
 .hero-art img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.illustration-caption {
-  position: absolute;
-  right: .8rem;
-  bottom: .75rem;
-  padding: .35rem .7rem;
-  border: 1px solid rgba(215, 192, 154, .75);
-  border-radius: 2px;
-  background: rgba(255, 252, 249, .94);
-  color: var(--burgundy-dark);
-  font-family: var(--serif);
-  font-size: .77rem;
-}
 
 .about {
   width: min(100%, 1440px);
@@ -252,9 +243,13 @@ h1 { margin-bottom: 1.25rem; font-size: clamp(2.75rem, 5.7vw, 5.5rem); line-heig
 .email-copy a { color: var(--burgundy); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
 .copy-email-button { padding: .25rem .45rem; border: 0; border-bottom: 1px solid var(--gold); background: transparent; color: var(--burgundy-dark); cursor: pointer; font-size: .74rem; font-weight: 700; }
 .copy-status { flex-basis: 100%; min-height: 1em; color: var(--burgundy-dark); font-size: .74rem; }
+.contact-details { margin: .4rem 0 0; color: var(--muted); font-size: .82rem; }
+.contact-details strong, .contact-details a { color: var(--burgundy-dark); }
+.contact-details a { text-decoration: underline; text-underline-offset: .2em; }
 .payment-methods { margin-top: 1.6rem; display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
 .payment-methods strong { margin-right: .25rem; color: var(--burgundy); font-size: .75rem; letter-spacing: .1em; }
 .payment-methods span { padding: .3rem .65rem; border: 1px solid var(--gold-pale); border-radius: 99px; background: var(--surface); color: var(--ink); font-size: .75rem; font-weight: 600; }
+.payment-guidance { margin: .5rem 0 0; color: var(--muted); font-size: .78rem; }
 
 .booking { position: relative; padding-top: clamp(4rem, 7vw, 6.3rem); padding-bottom: clamp(4rem, 7vw, 6.3rem); overflow: hidden; background: #F5E9E9; }
 .booking-inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, .8fr); align-items: center; gap: clamp(2rem, 8vw, 7rem); }
@@ -296,7 +291,7 @@ h1 { margin-bottom: 1.25rem; font-size: clamp(2.75rem, 5.7vw, 5.5rem); line-heig
 .footer-details > p { margin-top: 0; }
 .back-top { color: var(--surface); font-size: .8rem; font-weight: 600; }
 .footer-inner > small { grid-column: 1 / -1; padding-top: .85rem; border-top: 1px solid rgba(255, 252, 249, .23); color: #F2E4E6; font-size: .68rem; }
-.footer-flower { right: 1rem; bottom: 1rem; width: clamp(5.5rem, 10vw, 8rem); opacity: .17; }
+.footer-flower { right: 1rem; bottom: 1rem; width: clamp(5.5rem, 10vw, 8rem); opacity: .42; }
 
 .contact-dialog {
   width: min(92vw, 720px);
@@ -330,6 +325,7 @@ h1 { margin-bottom: 1.25rem; font-size: clamp(2.75rem, 5.7vw, 5.5rem); line-heig
 .contact-option > p { min-height: 3.3em; margin-bottom: .75rem; color: var(--muted); font-size: .79rem; }
 .contact-option .button { width: 100%; }
 .contact-number { margin-top: .55rem; display: block; color: var(--burgundy); font-size: .79rem; font-weight: 700; text-align: center; text-decoration: underline; text-underline-offset: .15em; }
+.phone-copy { margin-top: 1rem; display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .8rem; color: var(--muted); font-size: .8rem; }
 .contact-dialog-note { margin: 1rem 0 0; color: var(--muted); font-size: .75rem; }
 
 @media (max-width: 980px) {
@@ -346,6 +342,7 @@ h1 { margin-bottom: 1.25rem; font-size: clamp(2.75rem, 5.7vw, 5.5rem); line-heig
     cursor: pointer;
   }
   .menu-toggle > span { width: 100%; height: 2px; background: var(--burgundy); }
+  .header-flower { margin-left: auto; margin-right: -.5rem; }
   .site-nav {
     position: absolute;
     top: calc(100% - 1px);
@@ -391,11 +388,13 @@ h1 { margin-bottom: 1.25rem; font-size: clamp(2.75rem, 5.7vw, 5.5rem); line-heig
   .header-inner { min-height: 70px; }
   .wordmark-name { font-size: 1.4rem; }
   .wordmark-subtitle { font-size: .6rem; }
+  .header-inner > .wordmark .wordmark-name { font-size: 1rem; }
+  .header-inner > .wordmark .wordmark-subtitle { font-size: .5rem; }
+  .header-flower { width: 1.5rem; height: 1.5rem; }
   .hero { padding-top: 2.7rem; }
   h1 { font-size: clamp(2.6rem, 10.5vw, 3.5rem); }
   .hero-actions { align-items: stretch; }
   .hero-actions .button { width: 100%; }
-  .illustration-caption { right: .45rem; bottom: .45rem; font-size: .68rem; }
   .contact-options { grid-template-columns: 1fr; }
   .contact-option > p { min-height: auto; }
   .contact-dialog { width: calc(100vw - 1.25rem); max-height: 90vh; }

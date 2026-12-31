@@ -1,6 +1,6 @@
 # Asseta Home Services
 
-This folder is the standalone public website for Asseta Home Services. Customers can view the public site without registration, login, or a password. The four hairstyle areas are placeholders for approved photos; the hero artwork is an illustration, not a photograph of Asseta's work.
+This folder is the standalone public website for Asseta Home Services. Customers can view the public site without registration, login, or a password. The four hairstyle areas are placeholders for approved photos; the Black Queen hero artwork is an original illustration, not a photograph of Asseta or her work.
 
 ## Appointment requests and privacy
 
