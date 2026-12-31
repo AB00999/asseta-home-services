@@ -14,7 +14,7 @@ Before restoring an online request form, configure a completely separate Asseta 
 
 The website lists Cash, Apple Pay, and Zelle as accepted payment methods. No payment links, handles, or account details are published.
 
-Box Braids and Knotless Braids are listed at $150. Final prices depend on the requested hairstyle, braid size, length, and design; Asseta confirms the final price directly.
+Box Braids and Knotless Braids are listed at $150; this is not a guaranteed final price for every style. Box braid pricing depends on the preferred style, size, length, and design; some styles may cost $150, while others may cost $200 or a different amount. Knotless braid pricing depends on the style, size, length, and requested details. Asseta personally confirms the exact final price. Stitch Braids are listed as Contact for Price, and Cornrows as Prices Vary.
 
 Before enabling online submission:
 
@@ -29,7 +29,7 @@ The public site is available at <https://ab00999.github.io/asseta-home-services/
 
 ## Separate business-card files
 
-The front/back previews, print PDFs, and standalone QR image are kept in the ignored local `print/` folder. The PDFs include 0.125-inch bleed and crop marks for a 3.5-by-2-inch trimmed card. The QR code is only on the card back; the Pages workflow does not publish print files or QR assets. The QR destination is the public website above. A physical phone scan should still be tested before printing.
+The front/back previews, print PDFs, and standalone QR image are kept in the ignored local `print/` folder. The back card includes all four service prices and a note that Asseta personally confirms final pricing. The PDFs include 0.125-inch bleed and crop marks for a 3.5-by-2-inch trimmed card. The QR code is only on the card back; the Pages workflow does not publish print files or QR assets. The QR destination is the public website above. A physical phone scan should still be tested before printing.
 
 ## Local checks
 

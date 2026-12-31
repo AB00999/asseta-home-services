@@ -95,9 +95,12 @@ test('email buttons open an editable inquiry composer without a private address 
   const query = new URLSearchParams(mailto[1].split('?')[1].replaceAll('&amp;', '&'));
   assert.equal(address, 'mailto:asseta197800@gmail.com');
   assert.equal(query.get('subject'), 'Asseta Home Services - Appointment Inquiry');
-  assert.match(query.get('body'), /Preferred hairstyle:/);
-  assert.match(query.get('body'), /Preferred appointment date:/);
-  assert.match(query.get('body'), /Questions about pricing:/);
+  assert.match(query.get('body'), /Full name:/);
+  assert.match(query.get('body'), /Braiding service:/);
+  assert.match(query.get('body'), /Preferred date:/);
+  assert.match(query.get('body'), /Preferred braid size:/);
+  assert.match(query.get('body'), /Describe your preferred hairstyle:/);
+  assert.match(query.get('body'), /Asseta will personally confirm availability and final pricing/);
   assert.doesNotMatch(query.get('body'), /service address/i);
   assert.match(html, /id="copy-email"/);
 });
@@ -179,8 +182,9 @@ test('services, prices, payment methods, and brand identity match the approved b
   for (const service of ['Box Braids', 'Knotless Braids', 'Stitch Braids', 'Cornrows']) assert.match(html, new RegExp(service));
   assert.equal((html.match(/class="service-price">\$150<\/p>/g) || []).length, 2);
   assert.doesNotMatch(html, /\band\s+up\b/i);
-  assert.match(html, /Final prices depend on the requested hairstyle, braid size, length, and design/i);
-  assert.match(html, /Asseta confirms the final price directly/i);
+  assert.match(html, /Pricing depends on your preferred box braid style, size, length, and design\. Some styles may cost \$150, while others may cost \$200 or a different amount\. Contact Asseta for your exact price\./);
+  assert.match(html, /Final pricing depends on the knotless braid style, size, length, and details requested\. Contact Asseta to discuss your preferred hairstyle and confirm the price\./);
+  assert.match(html, /Final prices depend on the requested hairstyle, braid size, length, and design\. Asseta personally confirms the final price directly\./i);
   assert.match(html, /Contact for Price/);
   assert.match(html, /Prices Vary/);
   assert.match(html, /Cash<\/span><span>Apple Pay<\/span><span>Zelle<\/span>/);
