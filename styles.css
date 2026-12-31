@@ -327,6 +327,7 @@ h1 { margin-bottom: 1.25rem; font-size: clamp(2.75rem, 5.7vw, 5.5rem); line-heig
 .contact-dialog-note { margin: 1rem 0 0; color: var(--muted); font-size: .75rem; }
 
 @media (max-width: 980px) {
+  .site-header { position: relative; }
   .header-inner { min-height: 76px; }
   .menu-toggle {
     width: 44px;

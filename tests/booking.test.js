@@ -9,6 +9,7 @@ const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const script = fs.readFileSync(path.join(root, 'script.js'), 'utf8');
+const styles = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'deploy-pages.yml'), 'utf8');
 
 function createElement(tagName = 'DIV') {
@@ -153,6 +154,10 @@ test('mobile navigation toggles accessibly and closes after selecting a link', (
   page.siteNav.listeners.click({ target: { closest: (selector) => selector === 'a' ? {} : null } });
   assert.equal(page.menuToggle.getAttribute('aria-expanded'), 'false');
   assert.equal(page.siteNav.classList.contains('is-open'), false);
+});
+
+test('mobile header scrolls with the page instead of covering appointment fields', () => {
+  assert.match(styles, /@media \(max-width: 980px\) \{\s*\.site-header \{ position: relative; \}/);
 });
 
 test('email address copy control reports success or a usable manual fallback', async () => {

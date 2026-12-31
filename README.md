@@ -22,7 +22,7 @@ The front/back previews, print PDFs, and standalone QR image are kept in the ign
 
 ## Local checks
 
-Run the contact and privacy tests with `node --test tests/booking.test.js` from this folder. Open `index.html` in a browser or run a local static server to preview the page and responsive layout.
+Run the contact and privacy tests with `node --test tests/booking.test.js` from this folder. Open `index.html` in a browser or run a local static server to preview the page and responsive layout. The mobile header scrolls with the page to keep appointment fields unobstructed; the desktop header remains sticky.
 
 ## GitHub Pages
 
