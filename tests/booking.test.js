@@ -71,10 +71,17 @@ function createPage(clipboard = { writeText: async () => {} }) {
   return { elements, menuToggle, siteNav, contactDialog, closeButton, phoneLink, contactButton };
 }
 
-test('published appointment path explains the unavailable backend without collecting private details', () => {
+test('appointment preview is disabled and cannot submit or collect private details', () => {
   assert.match(html, /Online appointment requests are not available on this site yet/i);
-  assert.match(html, /There is no booking form here, so personal details and service addresses are not collected or sent/i);
+  assert.match(html, /form preview below is disabled and does not collect or send information/i);
   assert.doesNotMatch(html, /<form\b|name="serviceAddress"|id="service-address"/i);
+  const preview = html.match(/<section class="section-inner booking-form-preview"[\s\S]*?<\/section>/);
+  assert.ok(preview);
+  assert.equal((preview[0].match(/<fieldset disabled>/g) || []).length, 2);
+  for (const name of ['name', 'phone', 'email', 'service', 'appointmentDate', 'appointmentTime', 'desiredHairstyle', 'braidSize', 'braidLength', 'hasReferencePicture', 'customerQuestions', 'notes']) {
+    assert.match(preview[0], new RegExp(`name="${name}"`));
+  }
+  assert.match(preview[0], /type="button" disabled>Online requests unavailable/);
   assert.doesNotMatch(script, /\bfetch\s*\(|ASSETA_BOOKING_ENDPOINT/);
 });
 
@@ -182,9 +189,10 @@ test('services, prices, payment methods, and brand identity match the approved b
   for (const service of ['Box Braids', 'Knotless Braids', 'Stitch Braids', 'Cornrows']) assert.match(html, new RegExp(service));
   assert.equal((html.match(/class="service-price">\$150<\/p>/g) || []).length, 2);
   assert.doesNotMatch(html, /\band\s+up\b/i);
-  assert.match(html, /Pricing depends on your preferred box braid style, size, length, and design\. Some styles may cost \$150, while others may cost \$200 or a different amount\. Contact Asseta for your exact price\./);
+  assert.match(html, /Pricing depends on your preferred box braid style, size, length, and design\. Contact Asseta for your exact price\./);
   assert.match(html, /Final pricing depends on the knotless braid style, size, length, and details requested\. Contact Asseta to discuss your preferred hairstyle and confirm the price\./);
-  assert.match(html, /Final prices depend on the requested hairstyle, braid size, length, and design\. Asseta personally confirms the final price directly\./i);
+  assert.match(html, /Final pricing depends on the hairstyle, size, length, and design requested\. Asseta will confirm your exact price\./i);
+  assert.doesNotMatch(html, /\$200/);
   assert.match(html, /Contact for Price/);
   assert.match(html, /Prices Vary/);
   assert.match(html, /Cash<\/span><span>Apple Pay<\/span><span>Zelle<\/span>/);

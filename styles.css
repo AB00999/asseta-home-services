@@ -277,6 +277,33 @@ h1 { margin-bottom: 1.25rem; font-size: clamp(2.75rem, 5.7vw, 5.5rem); line-heig
 .booking-contact-card .button { position: relative; z-index: 1; width: 100%; }
 .booking-contact-card .booking-confirmation { margin-top: .25rem; font-size: .73rem; }
 .booking-card-flower { top: -1.5rem; right: -1rem; width: 6.5rem; opacity: .18; }
+.booking-form-preview {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 1px solid var(--gold-pale);
+  background: var(--surface);
+}
+.booking-form-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; }
+.booking-form-heading h3 { margin: 0; color: var(--burgundy); font-family: var(--serif); font-size: 1.65rem; line-height: 1.2; }
+.booking-form-heading > p { max-width: 24rem; margin: 0; color: var(--muted); font-size: .84rem; }
+.booking-form-grid { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.booking-form-grid fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.booking-form-grid legend { padding: 0; margin-bottom: .8rem; color: var(--burgundy-dark); font-weight: 700; }
+.booking-form-grid label { margin: .8rem 0 .25rem; display: block; color: var(--ink); font-size: .84rem; font-weight: 600; }
+.booking-form-grid label span { color: var(--muted); font-weight: 400; }
+.booking-form-grid input, .booking-form-grid select, .booking-form-grid textarea {
+  width: 100%;
+  min-width: 0;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #F7F1EC;
+  color: var(--muted);
+  opacity: 1;
+  -webkit-text-fill-color: var(--muted);
+}
+.booking-form-grid textarea { resize: none; }
+.booking-disabled-button:disabled { margin-top: 1.5rem; border-color: var(--muted); background: var(--muted); color: var(--surface); cursor: not-allowed; }
 
 .site-footer { position: relative; padding: 2.7rem clamp(1.2rem, 6.5vw, 6rem) 1.2rem; overflow: hidden; background: var(--burgundy-dark); color: var(--surface); }
 .footer-inner { position: relative; z-index: 1; width: min(100%, var(--content)); margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr .8fr; gap: 1.2rem 2rem; }
@@ -380,6 +407,7 @@ h1 { margin-bottom: 1.25rem; font-size: clamp(2.75rem, 5.7vw, 5.5rem); line-heig
   .section-flower { top: 1rem; right: .65rem; width: 5rem; opacity: .18; }
   .booking-inner { grid-template-columns: 1fr; gap: 1.7rem; }
   .booking-contact-card { width: min(100%, 480px); }
+  .booking-form-grid { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
   .footer-details { grid-column: 1 / -1; gap: .8rem; }
   .footer-inner > small { grid-column: 1 / -1; }

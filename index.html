@@ -93,7 +93,7 @@
             <span class="service-number" aria-hidden="true">01</span>
             <h3>Box Braids</h3>
             <p class="service-price">$150</p>
-            <p>Pricing depends on your preferred box braid style, size, length, and design. Some styles may cost $150, while others may cost $200 or a different amount. Contact Asseta for your exact price.</p>
+            <p>Pricing depends on your preferred box braid style, size, length, and design. Contact Asseta for your exact price.</p>
             <a class="service-action" href="#booking">Request Appointment <span aria-hidden="true">&rarr;</span></a>
           </article>
           <article class="service-card">
@@ -130,7 +130,7 @@
             <a class="service-action" href="#consultation">Ask About Pricing <span aria-hidden="true">&rarr;</span></a>
           </article>
         </div>
-        <p class="pricing-note" id="pricing-note">Final prices depend on the requested hairstyle, braid size, length, and design. Asseta personally confirms the final price directly.</p>
+        <p class="pricing-note" id="pricing-note">Final pricing depends on the hairstyle, size, length, and design requested. Asseta will confirm your exact price.</p>
       </div>
     </section>
 
@@ -164,7 +164,7 @@
         <div class="booking-copy">
           <p class="eyebrow"><span aria-hidden="true"></span> No account needed</p>
           <h2 id="booking-title">Request a home<br><em>appointment</em></h2>
-          <p class="booking-message">Online appointment requests are not available on this site yet because a dedicated Asseta booking system has not been configured. There is no booking form here, so personal details and service addresses are not collected or sent.</p>
+          <p class="booking-message" id="booking-unavailable">Online appointment requests are not available on this site yet because a dedicated Asseta booking system has not been configured. The form preview below is disabled and does not collect or send information.</p>
           <p class="booking-guidance">Call, text, or email Asseta to discuss your preferred hairstyle, braid size and length, pricing, appointment availability, and reference photographs. Asseta will personally confirm availability and final pricing. Share your private service address directly with Asseta only when she asks for it.</p>
         </div>
         <div class="booking-contact-card">
@@ -176,6 +176,58 @@
           <p class="booking-confirmation">An inquiry is not an appointment confirmation. Asseta will contact you directly.</p>
         </div>
       </div>
+      <section class="section-inner booking-form-preview" aria-labelledby="form-preview-title" aria-describedby="booking-unavailable">
+        <div class="booking-form-heading">
+          <div>
+            <p class="eyebrow"><span aria-hidden="true"></span> Coming soon</p>
+            <h3 id="form-preview-title">Appointment request form preview</h3>
+          </div>
+          <p>This form is unavailable. Please call, text, or email Asseta to request an appointment.</p>
+        </div>
+        <div class="booking-form-grid">
+          <fieldset disabled>
+            <legend>Customer information</legend>
+            <label for="request-name">Full name <span>(required)</span></label>
+            <input id="request-name" name="name" type="text" autocomplete="name" required>
+            <label for="request-phone">Phone number <span>(required)</span></label>
+            <input id="request-phone" name="phone" type="tel" autocomplete="tel" required>
+            <label for="request-email">Email address <span>(optional)</span></label>
+            <input id="request-email" name="email" type="email" autocomplete="email">
+          </fieldset>
+          <fieldset disabled>
+            <legend>Appointment information</legend>
+            <label for="request-service">Braiding service <span>(required)</span></label>
+            <select id="request-service" name="service" required>
+              <option value="">Select a service</option>
+              <option>Box Braids</option>
+              <option>Knotless Braids</option>
+              <option>Stitch Braids</option>
+              <option>Cornrows</option>
+            </select>
+            <label for="request-date">Preferred appointment date <span>(required)</span></label>
+            <input id="request-date" name="appointmentDate" type="date" required>
+            <label for="request-time">Preferred appointment time <span>(required)</span></label>
+            <input id="request-time" name="appointmentTime" type="time" required>
+            <label for="request-hairstyle">Preferred hairstyle description</label>
+            <textarea id="request-hairstyle" name="desiredHairstyle" rows="3"></textarea>
+            <label for="request-size">Braid size</label>
+            <input id="request-size" name="braidSize" type="text">
+            <label for="request-length">Braid length</label>
+            <input id="request-length" name="braidLength" type="text">
+            <label for="request-reference">Do you have a hairstyle reference picture?</label>
+            <select id="request-reference" name="hasReferencePicture">
+              <option value="">Select an option</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+            <label for="request-questions">Questions for Asseta</label>
+            <textarea id="request-questions" name="customerQuestions" rows="3"></textarea>
+            <label for="request-notes">Additional instructions</label>
+            <textarea id="request-notes" name="notes" rows="3"></textarea>
+          </fieldset>
+        </div>
+        <button class="button button-primary booking-disabled-button" type="button" disabled>Online requests unavailable</button>
+      </section>
     </section>
   </main>
 
