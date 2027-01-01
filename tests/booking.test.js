@@ -75,9 +75,10 @@ function createPage(clipboard = { writeText: async () => {} }) {
 test('appointment section embeds the published Tally form with a direct fallback', () => {
   const booking = html.match(/<section class="booking section-wrap"[\s\S]*?<\/section>/);
   assert.ok(booking);
-  assert.match(booking[0], /<iframe[^>]+src="https:\/\/tally\.so\/embed\/rDVpN2\?hideTitle=1&amp;dynamicHeight=1"[^>]+title="Asseta Home Services appointment request form"[^>]+height="1100"/);
+  assert.match(booking[0], /<iframe[^>]+src="https:\/\/tally\.so\/embed\/2jLzJD\?hideTitle=1&amp;dynamicHeight=1"[^>]+title="Asseta Home Services appointment request form"[^>]+height="1100"/);
   assert.match(html, /<script src="https:\/\/tally\.so\/widgets\/embed\.js" defer onload="Tally\.loadEmbeds\(\)"><\/script>/);
-  assert.match(booking[0], /href="https:\/\/tally\.so\/r\/rDVpN2"[^>]*>Open the appointment request form/);
+  assert.match(booking[0], /href="https:\/\/tally\.so\/r\/2jLzJD"[^>]*>Open the appointment request form/);
+  assert.doesNotMatch(html, /rDVpN2/);
   for (const price of ['Box Braids: \\$150', 'Knotless Braids: \\$150', 'Stitch Braids: Contact for Price', 'Cornrows: Prices Vary']) {
     assert.equal((booking[0].match(new RegExp(price, 'g')) || []).length, 1);
   }
